@@ -12,8 +12,8 @@ b, u, i, center,
 dl, dt, dd, ol, ul, li,
 fieldset, form, label, legend,
 table, caption, tbody, tfoot, thead, tr, th, td,
-article, aside, canvas, details, embed, 
-figure, figcaption, footer, header, hgroup, 
+article, aside, canvas, details, embed,
+figure, figcaption, footer, header, hgroup,
 menu, nav, output, ruby, section, summary,
 time, mark, audio, video {
 	margin: 0;
@@ -23,48 +23,39 @@ time, mark, audio, video {
 	font: inherit;
 	vertical-align: baseline;
 }
-/* HTML5 display-role reset for older browsers */
-article, aside, details, figcaption, figure, 
-footer, header, hgroup, menu, nav, section {
-	display: block;
+
+/* ── A4 page setup ── */
+@page {
+	size: A4 portrait;
+	margin: 1.4cm 1.5cm 1.4cm 1.5cm;
 }
+
 body {
 	line-height: 1;
 }
 ol, ul {
-	list-style: none;
+	margin-left: 1em;
+	color: #ccc;
 }
-blockquote, q {
-	quotes: none;
-}
+blockquote, q { quotes: none; }
 blockquote:before, blockquote:after,
-q:before, q:after {
-	content: '';
-	content: none;
-}
-table {
-	border-collapse: collapse;
-	border-spacing: 0;
-}
+q:before, q:after { content: ''; content: none; }
+table { border-collapse: collapse; border-spacing: 0; }
 
 /* end of reset */
 
-
-
 body {
 	font: normal normal 400;
-	font-size: 10pt;
+	font-size: 9.5pt;
 	line-height: 1.35em;
-	/*also written as...  font: normal normal 400 100%/1.5em;*/
-	font-family: Verdana,sans-serif;
-	/*margin-top: 1em;
-	margin-left: 1em;*/
+	font-family: Verdana, sans-serif;
+	color: #333;
 }
 
 p {
 	position: relative;
 	left: 28%;
-	margin-bottom: 0.2em;
+	margin-bottom: 0.25em;
 	margin-right: 0;
 	width: 70%;
 }
@@ -72,9 +63,74 @@ p {
 code {
 	font: normal normal;
 	font-size: 60%;
-	/*line-height: 1em;*/
-	font-family: Menlo,monospace,sans-serif;
+	font-family: Menlo, monospace, sans-serif;
 	color: #ccc;
+}
+
+/* ── Header grouped block ── */
+.header-container {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	justify-content: space-between;
+	position: relative;
+	left: 28%;
+	width: 69%;
+	margin-bottom: 0.9em;
+}
+
+.header-text {
+	display: flex;
+	flex-direction: column;
+	gap: 0.35em;
+	flex: 1 1 auto;
+}
+
+.header-container h1 {
+	margin: 0;
+	padding: 0;
+	position: static;
+	left: auto;
+	font-size: 2.2em;
+	line-height: 1em;
+	font-weight: 400;
+	font-family: Cousine, Verdana, sans-serif;
+	width: auto;
+}
+
+#roles {
+	color: #a00;
+	font-size: 0.95em;
+	font-weight: bold;
+	margin: 0;
+	margin-top: 0.3em;
+	padding: 0;
+	position: static;
+	left: auto;
+}
+
+#webaddress {
+	color: #aaa;
+	font-family: Menlo, monospace, sans-serif;
+	font-size: 0.78em;
+	margin: 0;
+	padding: 0;
+	position: static;
+	left: auto;
+}
+
+#webaddress a {
+	text-decoration: none;
+	color: #aaa;
+}
+
+.header-container img {
+	width: 72px;
+	height: 72px;
+	border-radius: 50%;
+	flex: 0 0 72px;
+	margin-left: 1.2em;
+	margin-right: 0.4em;
 }
 
 p code {
@@ -82,102 +138,101 @@ p code {
 	left: -11%;
 }
 
-
-ul { 
+/* ── Lists ── */
+ul {
 	position: relative;
 	left: 28%;
 	width: 65%;
-	margin-bottom: 1em;
-	/*margin-top: -0.5em;*/
+	margin-bottom: 0.4em;
+	margin-top: 0.3em;
+	page-break-inside: avoid;
 }
 
-/*uncomment to get dashes in the list*/
-/*li:before {
-	content: "-";
-	position: relative;
-	left: -0.25em;
-}*/
-
 li {
-	/*second line indent*/
-	padding-left: 1.25em;
-	text-indent: -1.25em;
-	/*color: #777;*/
+	color: #555;
+	line-height: 1.38em;
+	margin-bottom: 0.18em;
 }
 
 li ul {
 	position: relative;
 	left: 0;
 	width: 100%;
-	margin-top: 0.25em;
+	margin-top: 0.2em;
 }
 
-h1,h2,h3,h4 {
+/* ── Headings ── */
+h1, h2, h3, h4 {
 	font-weight: 400;
-	font-family: Cousine,Verdana,sans-serif;
+	font-family: Cousine, Verdana, sans-serif;
 	width: 65%;
 }
 
 h1 {
 	text-align: left;
-	font-size: 3em;
+	font-size: 2.2em;
 	line-height: 1em;
 	position: relative;
 	left: 28%;
 }
 
-h1+p { 
-	/*subtitle*/
-	font-style: italic;
-	font-size: 110%;
-}
-
 h2 {
-	font-size: 1.1em;
+	font-size: 1em;
 	color: #a00;
-	margin-top: 2em;
+	margin-top: 1em;
+	margin-bottom: 0;
 	position: relative;
 	top: 1.2em;
 	text-align: right;
 	width: 18%;
+	page-break-after: avoid;
 }
 
-
 h3 {
-	font-size: 1em;
-	line-height: 2em; 
-	color: #ccc;
+	font-size: 0.9em;
+	line-height: 1.3em;
+	color: #bbb;
+	margin-top: 0.3em;
+	margin-bottom: 0;
 	position: relative;
 	top: 1.6em;
 	text-align: right;
 	width: 18%;
+	page-break-after: avoid;
 }
 
+/* ── Links ── */
 a {
 	color: inherit;
-	text-decoration:none
-}
-
-a:hover {
-	color:#39f
-}
-
-#webaddress {
-	margin-top: 1em;
-	position: relative;
-	left: 28%;
-	color: #ccc;
-	font-family: Menlo,monospace,sans-serif;
-	font-size: 80%;
-}
-
-#webaddress a {
 	text-decoration: none;
 }
 
+/* ── Inline styles ── */
 em {
 	font-style: normal;
-	color: #2d4e5e 
+	color: #2d6e8e;
+}
+
+/* dates — float right */
+p > em {
+	float: right;
+	color: #888;
+	font-size: 0.92em;
+}
+
+/* thesis/lines after <br> — left aligned */
+br + em {
+	float: none;
+	display: inline;
+	color: #666;
+	font-style: italic;
+	font-size: 0.92em;
+}
+
+p > em:only-child {
+	float: none;
+	color: #666;
+	font-style: italic;
 }
 
 strong {
@@ -189,6 +244,32 @@ strong {
 	visibility: hidden;
 }
 
+/* ── Summary ── */
+p.summary {
+	line-height: 1.55em;
+	color: #444;
+}
 
+.summary-intro {
+	font-weight: bold;
+	color: #222;
+}
 
+.summary-highlight {
+	color: #444;
+	font-weight: bold;
+}
 
+/* ── Project title ── */
+.project-title {
+	position: relative;
+	left: 28%;
+	width: 69%;
+	font-weight: bold;
+	font-size: 1.05em;
+	color: #333;
+	margin-top: -1.6em;
+	padding-top: 1.6em;
+	margin-bottom: 0.5em;
+	page-break-after: avoid;
+}
